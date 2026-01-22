@@ -1,0 +1,63 @@
+# Product API Demo
+
+This is a Spring Boot application that provides a RESTful API for managing products. It persists data using MongoDB.
+
+## Technologies Used
+
+*   **Java**: 17
+*   **Framework**: Spring Boot 4.0.1
+*   **Database**: MongoDB
+*   **Build Tool**: Maven
+
+## Prerequisites
+
+Before running the application, ensure you have the following installed:
+
+*   [Java Development Kit (JDK) 17](https://adoptium.net/)
+*   [MongoDB](https://www.mongodb.com/try/download/community) (running on default port `27017`)
+
+## Getting Started
+
+### 1. Database Setup
+
+Ensure your local MongoDB instance is running. The application will attempt to connect to `mongodb://localhost:27017/test` by default.
+
+### 2. Build and Run
+
+This project includes a Maven Wrapper, so you don't need to install Maven globally.
+
+**On Windows:**
+
+```cmd
+mvnw.cmd spring-boot:run
+```
+
+**On Linux/macOS:**
+
+```bash
+./mvnw spring-boot:run
+```
+
+## API Endpoints
+
+Base URL: `http://localhost:8080/api/products`
+
+### 1. Create a Product
+
+*   **Method**: `POST`
+*   **URL**: `/api/products`
+*   **Content-Type**: `application/json`
+*   **Body**:
+    ```json
+    {
+      "name": "Smartphone",
+      "category": "Electronics",
+      "price": 699.99
+    }
+    ```
+
+### 2. Get All Products
+
+*   **Method**: `GET`
+*   **URL**: `/api/products`
+*   **Response**: Returns a JSON array of all stored products.
