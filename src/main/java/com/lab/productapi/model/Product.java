@@ -1,17 +1,18 @@
 package com.lab.productapi.model;
 
 import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document; // This import is already present
+import org.springframework.data.mongodb.core.mapping.Document;
 
 @Document(collection = "products")
 public class Product {
+    
     @Id
     private String id;
     private String name;
     private String category;
     private Double price;
-    // Getters and Setters
-    public void product() {}
+    
+    public Product() {}
 
     public String getId() {
         return id;
