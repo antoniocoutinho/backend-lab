@@ -2,6 +2,9 @@ package com.lab.productapi.controller;
 
 import com.lab.productapi.model.Product;
 import com.lab.productapi.service.ProductService;
+
+import org.apache.catalina.connector.Response;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,5 +27,20 @@ public class ProductController {
     @GetMapping
     public List<Product> getAll() {
         return service.findAll();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Product> update(@PathVariable String id, @RequestBody Product productDetails) {
+        Product updatedProduct = service.update(id, productDetails);
+
+        if (updatedProduct != null) {
+            return ResponseEntity.ok(updatedProduct);
+        }
+        return ResponseEntity.notFound().build();
+    }
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable String id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

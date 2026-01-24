@@ -24,18 +24,8 @@ Ensure your local MongoDB instance is running. The application will attempt to c
 
 ### 2. Build and Run
 
-This project includes a Maven Wrapper, so you don't need to install Maven globally.
-
-**On Windows:**
-
-```cmd
-mvnw.cmd spring-boot:run
-```
-
-**On Linux/macOS:**
-
 ```bash
-./mvnw spring-boot:run
+mvn spring-boot:run
 ```
 
 The application will be accessible at `http://localhost:8080`.
@@ -70,4 +60,32 @@ Base URL: `http://localhost:8080/api/products`
 *   **cURL Command**:
     ```bash
     curl http://localhost:8080/api/products
+    ```
+
+### 3. Update a Product
+
+*   **Method**: `PUT`
+*   **URL**: `/api/products/{id}`
+*   **Content-Type**: `application/json`
+*   **Body**:
+    ```json
+    {
+      "name": "Smartphone Pro",
+      "category": "Electronics",
+      "price": 799.99
+    }
+    ```
+*   **cURL Command**:
+    ```bash
+    curl -X PUT -H "Content-Type: application/json" -d '{"name":"Smartphone Pro","category":"Electronics","price":799.99}' http://localhost:8080/api/products/<id>
+    ```
+
+### 4. Delete a Product
+
+*   **Method**: `DELETE`
+*   **URL**: `/api/products/{id}`
+*   **Response**: Returns `204 No Content` on success.
+*   **cURL Command**:
+    ```bash
+    curl -X DELETE http://localhost:8080/api/products/<id>
     ```

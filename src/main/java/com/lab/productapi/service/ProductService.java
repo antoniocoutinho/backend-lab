@@ -20,4 +20,19 @@ public class ProductService {
     public List<Product> findAll() {
         return repository.findAll();
     }
+
+    public Product update(String id, Product productDetails) {
+        return repository.findById(id)
+                .map(existingProduct -> {
+                    existingProduct.setName(productDetails.getName());
+                    existingProduct.setCategory(productDetails.getCategory());
+                    existingProduct.setPrice(productDetails.getPrice());
+                    return repository.save(existingProduct);
+                })
+                .orElseThrow(() -> new RuntimeException("Product not found with id " + id));
+    }
+    
+    public void delete(String id) {
+        repository.deleteById(id);
+    }
 }
